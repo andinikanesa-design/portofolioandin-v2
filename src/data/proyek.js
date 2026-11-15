@@ -10,10 +10,10 @@ export const proyek = [
     teknologi: ["HTML", "CSS", "CodePen"],
     ringkasan:
       "Pada modul pertama, saya berlatih membuat halaman perkenalan diri dan menyusun bagian profil serta daftar keahlian menggunakan HTML dan CSS.",
-    halYangDipelajari: [
-      "Membuat judul dan deskripsi perkenalan menggunakan elemen HTML.",
-      "Menyusun bagian profil dan keahlian dengan struktur halaman yang jelas.",
-      "Mengatur tampilan halaman menggunakan CSS.",
+    fitur: [
+      "Judul dan paragraf perkenalan dengan h1 dan p",
+      "Foto profil dengan atribut alt",
+      "Daftar hobi dengan ul dan li",
     ],
   },
   {
@@ -27,7 +27,7 @@ export const proyek = [
     teknologi: ["HTML", "CSS", "Responsive"],
     ringkasan:
       "Pada modul kedua, saya berlatih menata kartu profil untuk berbagai ukuran layar serta memeriksa tampilan dan aksesibilitas halaman.",
-    halYangDipelajari: [
+    fitur: [
       "Membuat kartu profil responsif dengan layout yang fleksibel.",
       "Mengatur breakpoint agar kartu tetap tertata di layar ponsel.",
       "Memeriksa tampilan dan aksesibilitas menggunakan Lighthouse.",
@@ -44,7 +44,7 @@ export const proyek = [
     teknologi: ["HTML", "CSS", "JavaScript"],
     ringkasan:
       "Pada modul ketiga, saya menggabungkan HTML dan CSS dengan event JavaScript untuk menambahkan interaksi pada profil digital.",
-    halYangDipelajari: [
+    fitur: [
       "Menggunakan logika waktu untuk menampilkan sapaan dinamis.",
       "Menambahkan interaksi tombol untuk mengganti tema halaman.",
       "Menyusun informasi keahlian dalam bentuk badge.",

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Hero from "@/components/Hero";
 import SkillCard from "@/components/SkillCard";
 import ProyekCard from "@/components/ProyekCard";
-import { keahlian } from "@/data/keahlian";
+import { buttonVariants } from "@/components/ui/button";
 import { proyek } from "@/data/proyek";
 
 export default function Home() {
@@ -51,7 +51,7 @@ export default function Home() {
           </div>
           <Link
             href="/proyek"
-            className="font-semibold text-aksen hover:underline"
+            className={buttonVariants({ size: "lg", class: "mt-6" })}
           >
             Semua proyek &rarr;
           </Link>
