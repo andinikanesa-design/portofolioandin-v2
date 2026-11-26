@@ -33,8 +33,12 @@ export default async function DetailProyek({ params }) {
 
   return (
     <main className="mx-auto w-full max-w-4xl py-10 md:py-16">
-      <Button asChild variant="link" className="px-0">
-        <Link href="/proyek">&larr; Kembali ke daftar proyek</Link>
+      <Button
+        render={<Link href="/proyek" />}
+        variant="link"
+        className="px-0"
+      >
+        &larr; Kembali ke daftar proyek
       </Button>
 
       <Card className="mt-6 overflow-hidden">
@@ -46,6 +50,7 @@ export default async function DetailProyek({ params }) {
               fill
               priority
               sizes="(max-width: 896px) 100vw, 896px"
+              unoptimized
               className="object-cover"
             />
           </div>
@@ -78,8 +83,8 @@ export default async function DetailProyek({ params }) {
               </ul>
             </section>
           ) : null}
-          <Button asChild variant="outline">
-            <Link href="/proyek">Lihat semua proyek</Link>
+          <Button render={<Link href="/proyek" />} variant="outline">
+            Lihat semua proyek
           </Button>
         </CardContent>
       </Card>

@@ -18,6 +18,7 @@ export default function ProyekCard({ proyek }) {
         width={640}
         height={420}
         loading="eager"
+        unoptimized
         className="h-auto w-full object-cover"
       />
       <CardHeader>

@@ -29,8 +29,12 @@ export default async function DetailKeahlian({ params }) {
 
   return (
     <main className="mx-auto max-w-3xl space-y-6 py-10">
-      <Button asChild variant="link" className="px-0">
-        <Link href="/keahlian">&larr; Kembali ke daftar keahlian</Link>
+      <Button
+        render={<Link href="/keahlian" />}
+        variant="link"
+        className="px-0"
+      >
+        &larr; Kembali ke daftar keahlian
       </Button>
 
       <Card>

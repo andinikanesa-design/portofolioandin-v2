@@ -1,4 +1,5 @@
 import { getSupabaseClient } from "@/lib/supabase";
+import { keahlian as keahlianLokal } from "@/components/data/keahlian";
 
 async function getRows(table) {
   const { data, error } = await getSupabaseClient().from(table).select("*");
@@ -36,10 +37,17 @@ export function getProjectBySlug(slug) {
   return getBySlug("projects", slug);
 }
 
-export function getSkills() {
-  return getRows("skills");
+export async function getSkills() {
+  const skills = await getRows("skills");
+
+  if (skills.length > 0) {
+    return { skills, usingLocalFallback: false };
+  }
+
+  return { skills: keahlianLokal, usingLocalFallback: true };
 }
 
-export function getSkillBySlug(slug) {
-  return getBySlug("skills", slug);
+export async function getSkillBySlug(slug) {
+  const skill = await getBySlug("skills", slug);
+  return skill ?? keahlianLokal.find((item) => item.slug === slug) ?? null;
 }

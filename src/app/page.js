@@ -6,7 +6,7 @@ import Link from "next/link";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const skills = await getSkills();
+  const { skills, usingLocalFallback } = await getSkills();
 
   return (
     <div className="min-h-screen pb-16 transition-colors">
@@ -16,6 +16,13 @@ export default async function Home() {
         <h2 className="mb-4 text-base font-bold text-foreground md:text-lg">
           Keahlian
         </h2>
+
+        {usingLocalFallback ? (
+          <p className="mb-4 text-sm text-muted-foreground">
+            Menampilkan daftar keahlian awal. Tambahkan data ke tabel skills di
+            Supabase untuk memperbaruinya.
+          </p>
+        ) : null}
 
         {skills.length > 0 ? (
           <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
