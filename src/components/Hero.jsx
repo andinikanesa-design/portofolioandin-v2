@@ -1,42 +1,42 @@
-import Image from "next/image";
 import Link from "next/link";
 
-export default function Hero({ nama, tagline }) {
+export default function HeroSection() {
   return (
-    <section className="flex flex-col items-center gap-6 py-3 sm:flex-row sm:gap-7">
-      <Image
-        src="/andyn.png"
-        alt="Foto Andini Oktavia Dyah Putri"
-        width={176}
-        height={176}
-        priority
-        className="h-44 w-44 shrink-0 rounded-full border-4 border-aksen bg-white object-cover p-1"
-      />
+    <section className="mx-auto flex max-w-5xl flex-col items-center gap-8 px-6 py-12 text-center md:flex-row md:items-center md:gap-10 md:text-left">
+      {/* Lingkaran foto profil di kiri dengan border merah */}
+      <div className="h-44 w-44 shrink-0 overflow-hidden rounded-full border-4 border-red-500 shadow-sm dark:border-red-400">
+        <img
+          src="andyn.png"
+          alt="Foto Profil Andini Oktavia"
+          className="h-full w-full object-cover"
+        />
+      </div>
 
-      <div className="flex-1">
-        <h1 className="text-4xl font-bold leading-tight tracking-tight text-[#203b60] sm:text-5xl">
-          Halo, saya {nama}!
+      {/* Blok teks & tombol di kanan */}
+      <div>
+        <h1 className="font-serif text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+          Halo, saya Andini Oktavia Dyah Putri!
         </h1>
 
-        <p className="mt-3 text-base leading-7 text-[#203b60]">
-          {tagline}
+        <p className="mt-3 font-serif text-base text-slate-700 dark:text-slate-300">
+          Siswa kelas X SMK, calon Junior Web Developer di Kelas Industri UBIG.
         </p>
 
-        <nav className="mt-5 flex flex-wrap gap-3">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3 md:justify-start">
           <Link
-            href="/tentang"
-            className="rounded-lg bg-aksen px-4 py-2.5 font-semibold text-white transition hover:bg-[#a91118]"
+            href="#proyek"
+            className="rounded-md bg-[#0f172a] px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-90"
           >
-            Tentang saya
+            Lihat Proyek
           </Link>
 
           <Link
-            href="#keahlian"
-            className="rounded-lg border border-[#203b60] px-4 py-2.5 font-semibold text-[#203b60] transition hover:bg-white"
+            href="#kontak"
+            className="rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 transition hover:bg-slate-50"
           >
-            Lihat keahlian
+            Hubungi Saya
           </Link>
-        </nav>
+        </div>
       </div>
     </section>
   );

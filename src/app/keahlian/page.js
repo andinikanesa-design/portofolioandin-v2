@@ -1,36 +1,42 @@
-import Link from "next/link";
-import { keahlian } from "@/data/keahlian";
+export default function KeahlianPage() {
+  const skills = [
+    { name: "HTML", level: "Menengah", desc: "Struktur halaman web semantik dan aksesibel." },
+    { name: "CSS", level: "Menengah", desc: "Styling layout responsif dengan Flexbox, Grid, dan Tailwind CSS." },
+    { name: "JavaScript", level: "Menengah", desc: "Manipulasi DOM, logika interaktif, dan ES6+." },
+    { name: "React & Next.js", level: "Menengah", desc: "Membangun aplikasi web modern berbasis komponen dan App Router." },
+    { name: "Git dan GitHub", level: "Dasar", desc: "Version control, branching, dan kolaborasi repositori." },
+    { name: "Figma", level: "Dasar", desc: "Perancangan wireframe dan desain antarmuka UI." },
+  ];
 
-export const metadata = {
-  title: "Keahlian",
-  description: "Daftar keahlian dan kompetensi industri milik Andini Oktavia Dyah Putri.",
-};
-
-export default function HalamanKeahlian() {
   return (
-    <main className="mx-auto max-w-5xl px-6 py-12 font-sans text-gray-800 dark:text-gray-100">
-      <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100 md:text-4xl mb-3">Keahlian Saya</h1>
-      <p className="text-gray-600 dark:text-gray-400 mb-8">Daftar kompetensi dan keahlian pengembangan web yang telah saya pelajari.</p>
-      
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-        {keahlian.map((item) => (
-          <Link
-            key={item.slug}
-            href={`/keahlian/${item.slug}`}
-            className="block p-6 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md hover:border-blue-500 transition-all group"
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-3xl font-extrabold text-[#112236] dark:text-white">
+          Keahlian Saya
+        </h1>
+        <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">
+          Teknologi dan alat yang sedang saya pelajari dan gunakan.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {skills.map((skill) => (
+          <div
+            key={skill.name}
+            className="bg-white dark:bg-[#1e293b] p-6 rounded-xl border border-gray-200/80 dark:border-gray-700 shadow-2xs space-y-2"
           >
-            <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 group-hover:text-blue-600 transition-colors">
-              {item.nama}
-            </h3>
-            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-              Level: <span className="font-semibold text-gray-700 dark:text-gray-300">{item.level}</span>
+            <h2 className="font-bold text-base text-[#112236] dark:text-white">
+              {skill.name}
+            </h2>
+            <p className="text-xs font-medium text-[#c92a2a]">
+              Level: {skill.level}
             </p>
-            <span className="mt-4 inline-block text-xs font-semibold text-blue-600 group-hover:underline">
-              Lihat detail &rarr;
-            </span>
-          </Link>
+            <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+              {skill.desc}
+            </p>
+          </div>
         ))}
       </div>
-    </main>
+    </div>
   );
 }

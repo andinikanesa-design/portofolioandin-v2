@@ -1,94 +1,78 @@
-"use client"; 
+"use client";
 
-import { useState } from "react"; 
-import ProyekCard from "@/components/ProyekCard"; 
+import { useState } from "react";
+import ProyekCard from "@/components/ProyekCard";
+import { Button } from "@/components/ui/button";
 
 const daftarKategori = ["Semua", "HTML", "CSS", "Javascript", "Next.js"];
-const tombolBiasa = "rounded-full border border-utama dark:border-sky-200 px-4 py-1 text-sm font-semibold text-utama dark:text-sky-200";
-const tombolAktif = "rounded-full border border-aksen bg-aksen px-4 py-1 text-sm font-semibold text-white";
 
-export default function FilterProyek({ proyek }) {  
-    const [kategori, setKategori] = useState("Semua");  
-    const [kata, setKata] = useState("");
-    
-    const kataKecil = kata.toLowerCase();
-    
-    const hasil = proyek.filter((p) => {
-        // --- LOGIKA ASLI SOURCE 2 (TIDAK DIUBAH AGAR HTML & CSS MUNCUL) ---
-        const kategoriProyek = typeof p.kategori === "string" ? p.kategori.toLowerCase() : "";
-        const kategoriTombol = kategori.toLowerCase();
-        
-        const cocokKategori = kategori === "Semua" || 
-                              kategoriProyek === kategoriTombol || 
-                              p.kategori?.includes(kategori);
+export default function FilterProyek({ proyek }) {
+  const [kategori, setKategori] = useState("Semua");
+  const [kata, setKata] = useState("");
 
-        // --- KODE 6.5: DIINTEGRASIKAN DENGAN AMAN KE DESKRIPSI ---
-        const cocokJudul = (p.judul || p.title || p.nama || p.name || "").toLowerCase().includes(kataKecil);
-        const cocokDeskripsi = (p.deskripsi || p.description || "").toLowerCase().includes(kataKecil);
-        const cocokKata = cocokJudul || cocokDeskripsi;
-        
-        return cocokKategori && cocokKata;
-    });
+  const hasilFilter = proyek.filter((item) => {
+    const cocokKategori = kategori === "Semua" || item.kategori === kategori;
+    const cocokKata =
+      item.judul.toLowerCase().includes(kata.toLowerCase()) ||
+      item.deskripsi.toLowerCase().includes(kata.toLowerCase());
+    return cocokKategori && cocokKata;
+  });
 
-    return (    
-      <div className="mt-8"> 
-        
-        {/* Tombol Kategori */}
-        <div className="flex flex-wrap gap-2">        
-            {daftarKategori.map((k) => (          
-                <button key={k} 
-                type="button" 
-                onClick={() => setKategori(k)} className={kategori === k ? tombolAktif : tombolBiasa}>            
-                 {k}          
-                </button>        
-            ))}      
-        </div>      
+  return (
+    <section className="mt-6">
+      {/* Tombol Filter Kategori */}
+      <div className="flex flex-wrap gap-2">
+        {daftarKategori.map((k) => (
+          <Button
+            key={k}
+            variant={kategori === k ? "default" : "outline"}
+            onClick={() => setKategori(k)}
+          >
+            {k}
+          </Button>
+        ))}
+      </div>
 
-        {/* Kotak Cari Proyek */}
-        <div className="mt-6">
-          <label htmlFor="cari" className="block font-semibold">
-            Cari proyek
-          </label>
-          <input
-            type="text"
-            id="cari"
-            value={kata}
-            onChange={(e) => setKata(e.target.value)}
-            placeholder="Contoh: modul 1"
-            className="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 p-2 text-gray-800 dark:text-gray-100 md:w-80"
-          />
-
-          {/* KODE 6.6: Tombol Hapus pencarian */}
-          {kata !== "" && (
-            <button
-              type="button"
+      {/* Input Pencarian */}
+      <div className="mt-6">
+        <label htmlFor="cari-proyek" className="block text-sm font-semibold text-primary">
+          Cari proyek
+        </label>
+        <input
+          id="cari-proyek"
+          type="text"
+          value={kata}
+          onChange={(e) => setKata(e.target.value)}
+          placeholder="Contoh: modul 1"
+          className="mt-2 w-full max-w-sm rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+        />
+        {kata && (
+          <div>
+            <Button
+              variant="link"
               onClick={() => setKata("")}
-              className="mt-2 text-sm font-semibold text-aksen dark:text-red-300 hover:underline block"
+              className="mt-2 px-0 text-aksen"
             >
               Hapus pencarian
-            </button>
-          )}
-        </div>
-     
-        {/* KODE 6.7: Jumlah hasil pencarian */}
-        <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">
-          Menampilkan {hasil.length} dari {proyek.length} proyek
-        </p>
+            </Button>
+          </div>
+        )}
+      </div>
 
-        <p className="mt-4 text-gray-700 dark:text-gray-300">Kategori terpilih: {kategori}</p>      
-        
-        {/* Grid Kartu Proyek */}
-        <div className="mt-6 grid gap-6 md:grid-cols-3">        
-            {hasil.map((item) => (          
-                <ProyekCard key={item.slug} proyek={item} />        
-            ))}      
-        </div> 
-        
-         {hasil.length === 0 && (  
-            <p className="mt-6 rounded-xl border border-dashed border-gray-300 dark:border-gray-600 p-6 text-center text-gray-600 dark:text-gray-400">    
-                Belum ada proyek yang cocok.  
-            </p>
-         )} 
-     </div>  
-   ); 
+      {/* Info Status Filter */}
+      <p className="mt-4 text-sm text-muted-foreground">
+        Menampilkan {hasilFilter.length} dari {proyek.length} proyek
+      </p>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Kategori terpilih: {kategori}
+      </p>
+
+      {/* Daftar Kartu Proyek */}
+      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {hasilFilter.map((item) => (
+          <ProyekCard key={item.id} proyek={item} />
+        ))}
+      </div>
+    </section>
+  );
 }

@@ -1,66 +1,46 @@
-import Link from "next/link";
-import Hero from "@/components/Hero";
-import SkillCard from "@/components/SkillCard";
-import ProyekCard from "@/components/ProyekCard";
-import { buttonVariants } from "@/components/ui/button";
-import { proyek } from "@/data/proyek";
+import Hero from '@/components/Hero';
+import Link from 'next/link';
+
+const keahlianData = [
+  { nama: 'HTML', level: 'Level: Menengah' },
+  { nama: 'CSS', level: 'Level: Menengah' },
+  { nama: 'Git dan GitHub', level: 'Level: Dasar' },
+  { nama: 'Desain poster dengan Canva', level: 'Level: Mahir' },
+  { nama: 'JavaScript', level: 'Level: Dasar' },
+];
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 space-y-8 px-6 py-12">
-      <Hero
-        nama="Andini Oktavia Dyah Putri"
-        tagline="Siswi kelas X SMK, calon Junior Web Developer di Kelas Industri."
-      />
+    <main className="min-h-screen bg-[#f8fafc] dark:bg-slate-900 pb-16 transition-colors">
+      <Hero />
 
-      <section id="keahlian" className="scroll-mt-8">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="text-2xl font-bold text-utama">Keahlian</h2>
-            <p className="mt-1 text-slate-600">
-              Hal-hal yang sedang saya pelajari dan kembangkan.
-            </p>
-          </div>
-          <Link
-            href="/keahlian"
-            className="font-semibold text-aksen hover:underline"
-          >
-            Semua keahlian &rarr;
-          </Link>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-          {keahlian.slice(0, 3).map((item) => (
-            <Link
-              key={item.slug}
-              href={`/keahlian/${item.slug}`}
-              className="rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aksen"
+      <section id="keahlian" className="max-w-5xl mx-auto px-6 mt-4">
+        <h2 className="text-base md:text-lg font-bold text-[#0f2942] dark:text-sky-300 mb-4">
+          Keahlian
+        </h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-5">
+          {keahlianData.map((skill, idx) => (
+            <div
+              key={idx}
+              className="bg-white dark:bg-slate-800 p-4 rounded-md border border-slate-200 dark:border-slate-700 shadow-2xs"
             >
-              <SkillCard nama={item.nama} level={item.level} />
-            </Link>
+              <h3 className="font-semibold text-slate-800 dark:text-white text-xs md:text-sm mb-1">
+                {skill.nama}
+              </h3>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                {skill.level}
+              </p>
+            </div>
           ))}
         </div>
-      </section>
 
-      <section>
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="text-2xl font-bold text-utama">Proyek</h2>
-            <p className="mt-1 text-slate-600">
-              Beberapa hasil belajar saya di Kelas Industri UBIG.
-            </p>
-          </div>
-          <Link
-            href="/proyek"
-            className={buttonVariants({ size: "lg", class: "mt-6" })}
-          >
-            Semua proyek &rarr;
-          </Link>
-        </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {proyek.slice(0, 3).map((item) => (
-            <ProyekCard key={item.slug} proyek={item} />
-          ))}
-        </div>
+        <Link
+          href="#keahlian"
+          className="inline-block bg-[#0f2942] text-white px-3.5 py-1.5 rounded text-xs font-medium hover:bg-[#1a3f63] transition"
+        >
+          Lihat semua keahlian
+        </Link>
       </section>
     </main>
   );

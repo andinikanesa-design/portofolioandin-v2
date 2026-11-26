@@ -50,4 +50,4 @@ export const proyek = [
       "Menyusun informasi keahlian dalam bentuk badge.",
     ],
   },
-];
+]

@@ -1,55 +1,129 @@
-import FormKontak from "@/components/FormKontak";
+"use client";
 
-export const metadata = {
-  title: "Kontak",
-  description: "Andini Oktavia Dyah Putri.",
-};
+import { useState } from "react";
 
-export default function FormKontakPage() {
+export default function KontakPage() {
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 py-10 md:px-8 md:py-16">
-      <header className="mb-8">
-        <p className="font-semibold text-aksen dark:text-red-400">
-          Ada pertanyaan?
-        </p>
-        <h1 className="mt-2 text-3xl font-bold text-utama dark:text-sky-200 md:text-4xl">
+    <div className="space-y-6">
+      <div>
+        <p className="text-xs font-bold text-[#c92a2a]">Ada pertanyaan?</p>
+        <h1 className="text-3xl font-extrabold text-[#112236] dark:text-white mt-0.5">
           Hubungi Saya
         </h1>
-        <p className="mt-3 max-w-2xl leading-7 text-slate-600 dark:text-gray-300">
+        <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">
           Punya pertanyaan atau ingin bekerja sama? Isi formulir berikut.
         </p>
-      </header>
+      </div>
 
-      <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(10rem,1fr)] md:gap-5">
-        <FormKontak />
-        <aside className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-800 md:p-6">
-          <h2 className="text-xl font-bold text-utama dark:text-sky-200">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+        {/* Form Kontak */}
+        <form
+          onSubmit={handleSubmit}
+          className="md:col-span-2 bg-white dark:bg-[#1e293b] p-7 rounded-2xl border border-gray-200/80 dark:border-gray-700 shadow-2xs space-y-4"
+        >
+          <div>
+            <label className="block text-xs font-bold text-[#112236] dark:text-gray-200 mb-1.5">
+              Nama lengkap
+            </label>
+            <input
+              type="text"
+              required
+              placeholder="Contoh: Budi Santoso"
+              className="w-full px-3.5 py-2 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-transparent focus:outline-none focus:border-[#c92a2a]"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-[#112236] dark:text-gray-200 mb-1.5">
+              Email
+            </label>
+            <input
+              type="email"
+              required
+              placeholder="nama@contoh.com"
+              className="w-full px-3.5 py-2 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-transparent focus:outline-none focus:border-[#c92a2a]"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-[#112236] dark:text-gray-200 mb-1.5">
+              Nomor HP
+            </label>
+            <input
+              type="tel"
+              placeholder="081234567890"
+              className="w-full px-3.5 py-2 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-transparent focus:outline-none focus:border-[#c92a2a]"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-[#112236] dark:text-gray-200 mb-1.5">
+              Keperluan
+            </label>
+            <select className="w-full px-3.5 py-2 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#1e293b] focus:outline-none focus:border-[#c92a2a]">
+              <option value="">-- Pilih keperluan --</option>
+              <option value="kolaborasi">Kolaborasi Proyek</option>
+              <option value="pertanyaan">Pertanyaan Umum</option>
+              <option value="lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-[#112236] dark:text-gray-200 mb-1.5">
+              Pesan
+            </label>
+            <textarea
+              rows={4}
+              required
+              placeholder="Tulis pesan kamu di sini..."
+              className="w-full px-3.5 py-2 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-transparent focus:outline-none focus:border-[#c92a2a]"
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="bg-[#c92a2a] hover:bg-[#a61e1e] text-white text-xs font-semibold px-5 py-2.5 rounded-md transition"
+          >
+            Kirim Pesan
+          </button>
+
+          {submitted && (
+            <p className="text-xs text-green-600 dark:text-green-400 font-medium">
+              Pesan berhasil dikirim! Terima kasih telah menghubungi.
+            </p>
+          )}
+        </form>
+
+        {/* Kartu Temukan Saya di */}
+        <div className="bg-white dark:bg-[#1e293b] p-7 rounded-2xl border border-gray-200/80 dark:border-gray-700 shadow-2xs space-y-3">
+          <h2 className="text-base font-bold text-[#112236] dark:text-white">
             Temukan Saya di
           </h2>
-          <ul className="mt-3 space-y-3">
-            <li>
-              <a
-                href="https://github.com/andinikanesa-design"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="break-all text-sm text-aksen hover:underline focus-visible:rounded-sm focus-visible:outline-2
-                 focus-visible:outline-offset-2 focus-visible:outline-aksen dark:text-red-400"
-              >
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a
-                href="mailto:andinikanesa@gmail.com"
-                className="break-all text-sm text-aksen hover:underline focus-visible:rounded-sm focus-visible:outline-2
-                focus-visible:outline-offset-2 focus-visible:outline-aksen dark:text-red-400"
-              >
-                andinikanesa@gmail.com
-              </a>
-            </li>
-          </ul>
-        </aside>
+          <div className="flex flex-col space-y-2 text-xs font-semibold text-[#c92a2a]">
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:underline"
+            >
+              GitHub
+            </a>
+            <a
+              href="mailto:emailkamu@gmail.com"
+              className="hover:underline break-all"
+            >
+              emailkamu@gmail.com
+            </a>
+          </div>
+        </div>
       </div>
-    </main>
+    </div>
   );
 }
