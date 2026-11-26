@@ -1,88 +1,88 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { proyek } from "@/components/data/proyek";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { getProjectBySlug } from "@/lib/portfolio-data";
 
-export function generateStaticParams() {
-  return proyek.map(({ slug }) => ({ slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const item = proyek.find((proyekItem) => proyekItem.slug === slug);
+  const project = await getProjectBySlug(slug);
 
-  if (!item) {
-    return {
-      title: "Proyek tidak ditemukan",
-    };
+  if (!project) {
+    return { title: "Proyek tidak ditemukan" };
   }
 
   return {
-    title: item.judul,
-    description: item.deskripsi,
+    title: project.judul,
+    description: project.deskripsi,
   };
 }
 
 export default async function DetailProyek({ params }) {
   const { slug } = await params;
-  const item = proyek.find((proyekItem) => proyekItem.slug === slug);
+  const project = await getProjectBySlug(slug);
 
-  if (!item) {
+  if (!project) {
     notFound();
   }
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-5 py-10 md:px-8 md:py-16">
-      <Link
-        href="/proyek"
-        className="font-semibold text-utama hover:underline dark:text-sky-200"
-      >
-        &larr; Kembali ke daftar proyek
-      </Link>
+    <main className="mx-auto w-full max-w-4xl py-10 md:py-16">
+      <Button asChild variant="link" className="px-0">
+        <Link href="/proyek">&larr; Kembali ke daftar proyek</Link>
+      </Button>
 
-      <article className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
-        <div className="relative aspect-[16/9] bg-slate-100 dark:bg-gray-700">
-          <Image
-            src={item.gambar}
-            alt={`gambar ${item.judul}`}
-            fill
-            priority
-            sizes="(max-width: 896px) 100vw, 896px"
-            className="object-cover"
-          />
-        </div>
+      <Card className="mt-6 overflow-hidden">
+        {project.gambar_url ? (
+          <div className="relative aspect-[16/9] bg-muted">
+            <Image
+              src={project.gambar_url}
+              alt={`Gambar ${project.judul}`}
+              fill
+              priority
+              sizes="(max-width: 896px) 100vw, 896px"
+              className="object-cover"
+            />
+          </div>
+        ) : null}
 
-        <div className="p-6 md:p-10">
-          <p className="text-sm font-medium text-slate-600 dark:text-gray-300">
-            {item.kategori} <span aria-hidden="true">&middot;</span> Dibuat di{" "}
-            {item.minggu}
-          </p>
-          <h1 className="mt-4 text-3xl font-bold text-utama dark:text-sky-200 md:text-4xl">
-            {item.judul}
-          </h1>
-          <p className="mt-4 text-lg leading-8 text-slate-600 dark:text-gray-300">
-            {item.ringkasan}
-          </p>
-
-          <section className="mt-8">
-            <h2 className="text-xl font-bold text-utama dark:text-sky-200">
-              Yang Saya Pelajari
-            </h2>
-            <ul className="mt-4 list-inside list-disc space-y-3 text-slate-600 dark:text-gray-300">
-              {(item.halYangDipelajari ?? []).map((hal) => (
-               <li key={hal}>{hal}</li>
-            ))}
-            </ul>
-          </section>
-
-          <Link
-            href="/proyek"
-            className="mt-10 inline-flex rounded-lg bg-utama px-5 py-3 font-semibold text-white transition-colors hover:bg-[#142b45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-utama"
-          >
-            Lihat semua proyek
-          </Link>
-        </div>
-      </article>
+        <CardHeader>
+          {project.kategori ? (
+            <Badge className="w-fit">{project.kategori}</Badge>
+          ) : null}
+          <CardTitle className="text-2xl md:text-3xl">
+            {project.judul}
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-5">
+          {project.ringkasan ? (
+            <p className="leading-7 text-muted-foreground">
+              {project.ringkasan}
+            </p>
+          ) : null}
+          <Separator />
+          <p className="leading-7 text-muted-foreground">{project.deskripsi}</p>
+          {Array.isArray(project.hal_yang_dipelajari) &&
+          project.hal_yang_dipelajari.length > 0 ? (
+            <section>
+              <h2 className="mb-3 font-semibold">Yang Saya Pelajari</h2>
+              <ul className="list-inside list-disc space-y-2 text-muted-foreground">
+                {project.hal_yang_dipelajari.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+          <Button asChild variant="outline">
+            <Link href="/proyek">Lihat semua proyek</Link>
+          </Button>
+        </CardContent>
+      </Card>
     </main>
   );
 }

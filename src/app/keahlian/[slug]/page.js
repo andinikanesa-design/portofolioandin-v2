@@ -1,48 +1,56 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { keahlian } from "@/components/data/keahlian";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { getSkillBySlug } from "@/lib/portfolio-data";
 
-// Fungsi pembuat judul tab halaman secara dinamis sesuai nama keahlian
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const item = keahlian.find((k) => k.slug === slug);
-  
-  if (!item) {
+  const skill = await getSkillBySlug(slug);
+
+  if (!skill) {
     return { title: "Keahlian tidak ditemukan" };
   }
-  return { title: item.nama };
+
+  return { title: skill.nama };
 }
 
 export default async function DetailKeahlian({ params }) {
   const { slug } = await params;
-  const item = keahlian.find((k) => k.slug === slug);
+  const skill = await getSkillBySlug(slug);
 
-  // Jika slug acak / tidak terdaftar di data, lempar otomatis ke halaman 404 kustom
-  if (!item) {
+  if (!skill) {
     notFound();
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 space-y-6 text-gray-800 dark:text-gray-100 font-sans">
-      <Link href="/keahlian" className="text-sm font-semibold text-blue-600 hover:underline inline-block">
-        &larr; Kembali ke daftar keahlian
-      </Link>
-      
-      <div className="bg-white dark:bg-gray-800 p-6 md:p-8 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm space-y-4">
-        <div>
-          <h1 className="text-3xl font-extrabold text-gray-800 dark:text-gray-100 md:text-4xl">{item.nama}</h1>
-          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-            Tingkat Kemahiran: <span className="font-semibold text-gray-700 dark:text-gray-300">{item.level}</span>
-          </p>
-        </div>
-        
-        <div className="border-t border-gray-100 dark:border-gray-700 pt-4">
-          <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-2">Deskripsi & Pengalaman</h2>
-          <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm md:text-base">
-            {item.deskripsi}
-          </p>
-        </div>
-      </div>
+    <main className="mx-auto max-w-3xl space-y-6 py-10">
+      <Button asChild variant="link" className="px-0">
+        <Link href="/keahlian">&larr; Kembali ke daftar keahlian</Link>
+      </Button>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-3xl md:text-4xl">{skill.nama}</CardTitle>
+          {skill.level ? (
+            <Badge variant="outline" className="w-fit">
+              Tingkat kemahiran: {skill.level}
+            </Badge>
+          ) : null}
+        </CardHeader>
+        {skill.deskripsi ? (
+          <CardContent>
+            <Separator className="mb-4" />
+            <p className="leading-relaxed text-muted-foreground">
+              {skill.deskripsi}
+            </p>
+          </CardContent>
+        ) : null}
+      </Card>
     </main>
   );
 }
