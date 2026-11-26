@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { keahlian } from "@/data/keahlian";
+import { keahlian } from "@/components/data/keahlian";
 
 // Fungsi pembuat judul tab halaman secara dinamis sesuai nama keahlian
 export async function generateMetadata({ params }) {

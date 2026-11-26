@@ -1,6 +1,12 @@
 export const proyek = [
   {
     slug: "junior-web-developer-industry-class-modul-1",
+    halYangDipelajari: [
+  "Mempelajari dasar HTML",
+  "Mengatur tampilan menggunakan CSS",
+  "Membuat halaman website",
+  "Mengembangkan tampilan responsif",
+],
     judul: "Junior Web Developer Industry Class MODUL 1",
     kategori: "HTML, CSS, CodePen",
     minggu: "Minggu 01",
@@ -20,6 +26,13 @@ export const proyek = [
     slug: "mobile-responsive-modul-2",
     judul: "Mobile Responsive MODUL 2",
     kategori: "HTML, CSS, Responsive",
+
+    halYangDipelajari: [
+  "Mempelajari konsep desain responsif",
+  "Menggunakan CSS untuk mengatur tampilan",
+  "Membuat website yang menyesuaikan ukuran layar",
+  "Mempelajari struktur layout website",
+],
     minggu: "Minggu 02",
     deskripsi:
       "Latihan desain web responsif yang mencakup tata letak fleksibel, breakpoint desktop, dan tampilan yang tetap nyaman di layar ponsel.",
@@ -37,6 +50,12 @@ export const proyek = [
     slug: "interactive-digital-profile-modul-3",
     judul: "Interactive Digital Profile MODUL 3",
     kategori: "HTML, CSS, JavaScript",
+    halYangDipelajari: [
+  "Mempelajari dasar JavaScript",
+  "Menggunakan event untuk interaksi website",
+  "Membuat fitur pergantian tema",
+  "Menampilkan sapaan secara dinamis",
+],
     minggu: "Minggu 03",
     deskripsi:
       "Profil digital interaktif dengan pergantian tema, sapaan dinamis, dan elemen profil yang merespons interaksi.",

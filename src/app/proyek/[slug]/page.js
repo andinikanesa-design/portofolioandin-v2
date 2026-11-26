@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { proyek } from "@/data/proyek";
+import { proyek } from "@/components/data/proyek";
 
 export function generateStaticParams() {
   return proyek.map(({ slug }) => ({ slug }));
@@ -69,9 +69,9 @@ export default async function DetailProyek({ params }) {
               Yang Saya Pelajari
             </h2>
             <ul className="mt-4 list-inside list-disc space-y-3 text-slate-600 dark:text-gray-300">
-              {item.halYangDipelajari.map((hal) => (
-                <li key={hal}>{hal}</li>
-              ))}
+              {(item.halYangDipelajari ?? []).map((hal) => (
+               <li key={hal}>{hal}</li>
+            ))}
             </ul>
           </section>
 
